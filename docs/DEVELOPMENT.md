@@ -46,6 +46,27 @@ To install the CLI binary on `PATH`:
 cargo install --path .
 ```
 
+## Developing the GUI without hardware
+
+`openlogi-agent-mock` serves the real agent IPC contract from a scripted
+in-memory inventory, so the desktop app can be developed with no Logitech
+device (or receiver) attached:
+
+```sh
+pkill -x openlogi-agent                                # stop the real agent first
+cargo run -p openlogi-agent --bin openlogi-agent-mock  # then, in another terminal:
+cargo run -p openlogi-gui
+```
+
+The GUI needs no flag or rebuild — it connects to the same socket and speaks the
+same protocol version. The script covers an online mouse (DPI and SmartShift
+writes persist and read back, battery drains so poll-driven repaints are
+visible), an offline mouse, a lighting-capable keyboard, a directly-attached
+device, and a full Bolt pairing flow (discovery → passkey → paired). The mock
+reports its agent version with a `-mock` suffix and holds the agent's
+single-instance lock, so a real agent can't run alongside it in either
+direction. It is a dev tool only and is never bundled.
+
 ## Using devenv (macOS)
 
 The repo's `devenv.nix` provisions a Nix-based dev shell with sccache, the

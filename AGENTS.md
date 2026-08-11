@@ -57,6 +57,10 @@ direnv exec . git commit …
   `target/dev/OpenLogi.app`. `cargo build` does NOT refresh that bundle, and a second
   instance exits on the singleton lock: quit the old instance and re-`run` before
   judging a UI change "not applied".
+- No hardware attached? `cargo run -p openlogi-agent --bin openlogi-agent-mock`
+  serves a scripted inventory (both route kinds, every capability-gated panel, a
+  pairing flow) over the real IPC socket, so the GUI runs unmodified. Stop the real
+  agent first — they share `agent.lock`. Details in `docs/DEVELOPMENT.md`.
 - macOS-green proves nothing about cfg-gated code. CI's linux/windows jobs are the
   authoritative check (`RUSTFLAGS=-D warnings` globally, so plain warnings fail too);
   `devenv tasks run openlogi:check-windows` cross-lints the ring-free subset locally.
